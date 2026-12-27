@@ -1,0 +1,28 @@
+{
+  "data_dir": "data",
+  "document_dirs": [],
+  "ollama": {
+    "url": "http://localhost:11434",
+    "embedding_model": "nomic-embed-text",
+    "chat_model": "qwen2.5:3b",
+    "timeout_seconds": 120
+  },
+  "ingestion": {
+    "chunk_size": 1000,
+    "chunk_overlap": 200,
+    "max_file_size_mb": 20,
+    "recursive": true,
+    "auto_reindex": true
+  },
+  "retrieval": {
+    "top_k": 5,
+    "mode": "hybrid",
+    "semantic_weight": 0.7,
+    "keyword_weight": 0.3,
+    "rerank": false,
+    "min_relevance": 0.10
+  },
+  "security": {
+    "allow_symlinks": false
+  }
+}

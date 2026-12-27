@@ -1,0 +1,6 @@
+chromadb
+pypdf
+python-docx
+httpx
+openpyxl
+python-pptx

@@ -1,0 +1,19 @@
+
+# Python virtual environment
+.venv/
+
+# Local document database
+data/
+chroma/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environment variables
+.env
+config.json
+
+# Temporary files
+*.tmp
+*.log
