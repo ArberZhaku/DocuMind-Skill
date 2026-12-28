@@ -157,7 +157,7 @@ Create your configuration file:
 ```bash
 cp config.example.json config.json
 ```
-
+    
 Configuration options include:
 
 - Ollama URL and model names
