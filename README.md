@@ -1,13 +1,50 @@
 # DocuMind Skill
 
-DocuMind is a portable, local AI document assistant for programmers and AI
-agents. It indexes supported documents, retrieves relevant passages, and
-generates grounded answers using Ollama.
+### Your documents. Your AI. Your machine.
 
-All processing is local. DocuMind does not require paid APIs or external AI
-services.
+**DocuMind** is a local AI document assistant that allows programmers and compatible AI agents to search, retrieve, and understand information from personal document collections.
 
-## Supported formats
+Powered by **Ollama, ChromaDB, and Retrieval-Augmented Generation (RAG)**, it turns your documents into a searchable knowledge base without relying on paid APIs or cloud-based AI services.
+
+Everything runs locally. Your documents stay on your machine.
+
+---
+
+## ✨ Features
+
+| Feature | Description |
+|---|---|
+| 📄 Multi-format support | PDF, DOCX, TXT, Markdown, XLSX, CSV, PPTX |
+| 🔍 Intelligent search | Semantic, keyword, and hybrid retrieval |
+| 🤖 AI-powered answers | Generate answers grounded in document content |
+| 📚 Source citations | Answers include validated document references |
+| 🔄 Smart synchronization | Detect modified, moved, and missing documents |
+| 🧠 Local embeddings | Generate embeddings using Ollama |
+| 🎯 Reranking | Optional local reranking for improved retrieval |
+| 🔐 Privacy-first | Documents and embeddings remain local |
+| ⚙️ Agent integration | JSON output for compatible AI agents |
+| 💻 Cross-platform | Windows, Linux, and macOS setup scripts |
+
+## 🏗️ How It Works
+
+DocuMind uses a local Retrieval-Augmented Generation (RAG) pipeline.
+
+1. **Ingest** – Import documents from files or directories.
+2. **Extract** – Extract text and split it into manageable chunks.
+3. **Embed** – Generate vector embeddings using Ollama.
+4. **Store** – Save embeddings and document metadata locally.
+5. **Retrieve** – Find relevant passages using semantic, keyword, or hybrid search.
+6. **Generate** – Use a local language model to generate grounded answers with source citations.
+
+## 🛠️ Technology Stack
+
+- **Python** – Core application and processing logic
+- **Ollama** – Local language models and embeddings
+- **ChromaDB** – Vector storage and similarity search
+- **SQLite** – Local document registry
+- **RAG** – Context-aware document retrieval and generation
+
+## 📂 Supported Formats
 
 - PDF
 - DOCX
@@ -17,118 +54,78 @@ services.
 - CSV
 - PPTX
 
-DocuMind extracts text from documents. It does not perform OCR.
+> Note: DocuMind extracts existing document text. OCR for scanned documents is not currently supported.
 
-## Features
+## 🚀 Getting Started
 
-- Recursive directory ingestion
-- SHA-256 duplicate detection
-- Modified-document re-indexing
-- Moved-source detection
-- Missing-source tracking and optional pruning
-- Document listing and deletion
-- Semantic, keyword, and hybrid search
-- Optional local reranking
-- Filename, file-type, project, and folder filters
-- Configurable chunking and retrieval
-- Grounded answers with validated source citations
-- JSON output for compatible AI agents
-- Local Ollama model checks
-- Windows, Linux, and macOS setup scripts
+### Requirements
 
-## Requirements
+- Python 3.10+
+- [Ollama](https://ollama.com/)
+- `nomic-embed-text`
+- `qwen2.5:3b`
 
-- Python 3.10 or newer
-- Ollama installed and running
-- Ollama models:
-  - `nomic-embed-text`
-  - `qwen2.5:3b`
+The default models can be changed through configuration.
 
-The default models are configurable.
+### Installation
 
-## Installation
+**Windows**
 
-### Windows
-
-```bat
+```powershell
 setup.bat
 ```
 
-### Linux and macOS
+**Linux / macOS**
 
-```sh
+```bash
 sh setup.sh
 ```
 
-The setup scripts create `.venv`, install `requirements.txt`, pull the default
-Ollama models, and run `scripts/check.py`.
+The setup scripts create a virtual environment, install dependencies, download the default Ollama models, and run the system checks.
 
-For manual installation and troubleshooting, see:
+### Quick Start
 
-- [INSTALLATION.md](INSTALLATION.md)
-- [TROUBLESHOOTING.md](TROUBLESHOOTING.md)
+**1. Index your documents**
 
-## Quick start
-
-Index a file or directory:
-
-```sh
-.venv/bin/python scripts/documind.py ingest --input "/path/to/documents"
+```bash
+python scripts/documind.py ingest --input "/path/to/documents"
 ```
 
-Windows:
+**2. Search your knowledge base**
 
-```bat
-.venv\Scripts\python.exe scripts\documind.py ingest --input "C:\path\to\documents"
+```bash
+python scripts/documind.py search --query "authentication"
 ```
 
-Search:
+**3. Ask questions about your documents**
 
-```sh
-.venv/bin/python scripts/documind.py search --query "authentication"
+```bash
+python scripts/documind.py ask --query "Summarize the requirements"
 ```
 
-Ask:
+**4. List indexed documents**
 
-```sh
-.venv/bin/python scripts/documind.py ask --query "Summarize the requirements"
+```bash
+python scripts/documind.py list
 ```
 
-List indexed documents:
+**5. Synchronize your documents**
 
-```sh
-.venv/bin/python scripts/documind.py list
+```bash
+python scripts/documind.py sync
 ```
 
-Delete a document by ID or unique filename:
+### Search Modes
 
-```sh
-.venv/bin/python scripts/documind.py delete DOCUMENT_ID
-```
+DocuMind supports three retrieval modes:
 
-Synchronize modified and missing sources:
+- `semantic` – Finds conceptually related information.
+- `keyword` – Searches using local lexical matching.
+- `hybrid` – Combines semantic and keyword scoring.
 
-```sh
-.venv/bin/python scripts/documind.py sync
-```
+Example with optional reranking:
 
-The older direct wrappers remain available:
-
-```sh
-python scripts/ingest.py --input "/path/to/documents"
-python scripts/search.py --query "authentication"
-python scripts/ask.py --query "Summarize the requirements"
-```
-
-## Search modes
-
-- `semantic`: vector similarity
-- `keyword`: local lexical matching
-- `hybrid`: combined semantic and keyword scoring
-
-Example:
-
-```sh
+```bash
 python scripts/documind.py search \
   --query "API authentication" \
   --mode hybrid \
@@ -139,71 +136,70 @@ python scripts/documind.py search \
 
 Use `--json` for machine-readable output.
 
-## Configuration
+## 🔒 Privacy & Security
 
-Copy `config.example.json` to `config.json` and edit it:
+Privacy is a core design principle.
 
-```sh
-cp config.example.json config.json
-```
-
-Configuration controls:
-
-- Ollama URL and model names
-- Data directory
-- Default document directories
-- Chunk size and overlap
-- Maximum file size
-- Search mode and retrieval weights
-- Reranking and relevance threshold
-- Symlink policy
-
-See [CONFIGURATION.md](CONFIGURATION.md).
-
-## Document management
-
-`documind.py list` displays the document ID, filename, file type, chunk count,
-status, project, and source path.
-
-`documind.py delete` removes the document registry entry and every associated
-ChromaDB chunk.
-
-`documind.py sync`:
-
-- Re-indexes changed files.
-- Updates moved source paths when content hash matches.
-- Marks missing source files.
-- Optionally prunes missing entries with `--prune-missing`.
-
-Existing ChromaDB collections are preserved and migrated into the local
-SQLite registry on first use.
-
-## Privacy and security
-
-- Ollama requests stay on the configured local URL.
-- Documents and embeddings remain in the configured local data directory.
-- No paid API or external AI API is required.
-- Document content is treated as untrusted data.
+- No paid AI APIs.
+- No external AI services required.
+- Documents and embeddings remain in your configured local storage.
+- Ollama requests use the configured local URL.
+- Document content is treated as untrusted input.
 - Prompt instructions inside documents are ignored.
 - Symlinks are disabled by default.
 - File size and extension validation is applied.
-- Document content is not written to normal logs.
+- Document content is excluded from normal logs.
 
-## Limitations
+## ⚙️ Configuration
 
-- Scanned PDFs without extractable text are not supported because OCR is not
-  included.
-- The AI can make mistakes; important facts should be checked against source
-  documents.
-- Retrieval quality depends on document structure, chunk settings, and model
-  availability.
-- Existing documents without a recorded source path cannot have modified-file
-  detection until they are re-ingested from their source location.
+Create your configuration file:
 
-## Additional documentation
+```bash
+cp config.example.json config.json
+```
 
-- [SKILL.md](SKILL.md): instructions for compatible AI agents
-- [INSTALLATION.md](INSTALLATION.md)
-- [CONFIGURATION.md](CONFIGURATION.md)
-- [TROUBLESHOOTING.md](TROUBLESHOOTING.md)
-- [CONTRIBUTING.md](CONTRIBUTING.md)
+Configuration options include:
+
+- Ollama URL and model names
+- Data storage directory
+- Default document directories
+- Chunk size and overlap
+- Maximum file size
+- Search and retrieval settings
+- Reranking and relevance thresholds
+- Symlink policy
+
+See [CONFIGURATION.md](CONFIGURATION.md) for details.
+
+## 📖 Documentation
+
+| Document | Description |
+|---|---|
+| [SKILL.md](SKILL.md) | Instructions for compatible AI agents |
+| [INSTALLATION.md](INSTALLATION.md) | Installation guide |
+| [CONFIGURATION.md](CONFIGURATION.md) | Configuration reference |
+| [TROUBLESHOOTING.md](TROUBLESHOOTING.md) | Common issues and solutions |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Contribution guidelines |
+
+## ⚠️ Limitations
+
+- Scanned PDFs without extractable text are not supported.
+- AI-generated answers can contain mistakes. Verify important information against original documents.
+- Retrieval quality depends on document structure, chunk settings, and model availability.
+- Existing documents without recorded source paths require re-ingestion before modified-file detection is available.
+
+## 🤝 Contributing
+
+Contributions, suggestions, and improvements are welcome.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) to get started.
+
+---
+
+<p align="center">
+  Built with Python, Ollama, and a focus on local AI.
+</p>
+
+<p align="center">
+  <strong>DocuMind Skill</strong> · Your knowledge, locally accessible.
+</p>
