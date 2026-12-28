@@ -58,6 +58,39 @@ If Homebrew Python is used:
 PYTHON_BIN=/opt/homebrew/bin/python3 sh setup.sh
 ```
 
+## Agent Skills installation
+
+The canonical skill is the repository-root `SKILL.md`. The repository also
+includes platform discovery wrappers so agents can find the skill when the
+repository root is opened.
+
+| Agent | Project discovery path | Personal skill path |
+| --- | --- | --- |
+| Claude Code | `.claude/skills/documind-skill` | `~/.claude/skills/documind-skill` |
+| Cursor | `.agents/skills/documind-skill` | `~/.agents/skills/documind-skill` or `~/.cursor/skills/documind-skill` |
+| GitHub Copilot | `.agents/skills/documind-skill` | `~/.agents/skills/documind-skill` or `~/.copilot/skills/documind-skill` |
+
+Project discovery paths are already included in this repository. For a
+personal installation, copy the entire `documind-skill` directory to the
+appropriate personal skill path. Do not copy only `SKILL.md`; the skill needs
+the Python implementation and setup files in the same directory.
+
+After copying, run the platform setup script from the installed directory:
+
+```sh
+# Linux/macOS
+sh setup.sh
+```
+
+```bat
+:: Windows
+setup.bat
+```
+
+The project discovery wrappers load the canonical repository-root `SKILL.md`
+and run commands from the repository root. Personal installations load the
+canonical `SKILL.md` directly from their skill directory.
+
 ## Manual installation
 
 Create a virtual environment:

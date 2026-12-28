@@ -81,14 +81,20 @@ setup.bat
 sh setup.sh
 ```
 
-The setup scripts create a virtual environment, install dependencies, download the default Ollama models, and run the system checks.
+The setup scripts create `.venv`, install `requirements.txt`, pull the default
+Ollama models, and run `scripts/check.py`.
 
-### Quick Start
+For manual installation and troubleshooting, see:
 
-**1. Index your documents**
+- [INSTALLATION.md](INSTALLATION.md)
+- [TROUBLESHOOTING.md](TROUBLESHOOTING.md)
 
-```bash
-python scripts/documind.py ingest --input "/path/to/documents"
+## Quick start
+
+Index a file or directory:
+
+```sh
+.venv/bin/python scripts/documind.py ingest --input "/path/to/documents"
 ```
 
 **2. Search your knowledge base**
